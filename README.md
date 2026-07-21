@@ -22,36 +22,35 @@ Subscriber churn directly threatens recurring revenue and long-term profitabilit
 The solution relies on an optimized, reproducible data stack:
 * **Programming Languages:** Python 3 (Pandas, NumPy, Matplotlib, Seaborn)
 * **Database Management:** SQLite3
-* **Architecture:** Multi-table relational schema integration spanning customer demographics (`db_customer`), subscription details (`db_subscription`), and support ticket logs (`db_support`).
+* **Architecture:** Multi-table relational schema integration spanning customer demographics (`db_customer`), subscription details (`db_subscription`), and support ticket logs (`db_support`)[cite: 3].
 
 ---
 
 ## 4. End-to-End Analytical Workflow (The Roadmap)
-1. **Data Ingestion & SQL Database Connection:** Loaded raw Excel sheets into an SQLite database (`customer_churn.db`) and executed SQL queries via Pandas `read_sql`.
-2. **Data Cleaning & Standardization:** Handled missing values (mapping missing countries via state relationships), standardized string attributes (such as gender formatting), and converted date columns into structured datetime data types.
-3. **Feature Engineering:** Engineered `tenure_days` (active duration before cancellation or current date), binary `churn_flag`, composite `churn_risk` tiers (Low, Medium, High based on `churn_score`), and aggregated support escalations per customer.
-4. **Exploratory Data Analysis (EDA) & Visualizations:** Conducted multidimensional grouping, pivot tables, and correlation analyses backed by Matplotlib and Seaborn charts.
+1. **Data Ingestion & SQL Database Connection:** Loaded raw Excel sheets into an SQLite database (`customer_churn.db`) and executed SQL queries via Pandas `read_sql`[cite: 3].
+2. **Data Cleaning & Standardization:** Handled missing values (mapping missing countries via state relationships), standardized string attributes (such as gender formatting), and converted date columns into structured datetime data types[cite: 3].
+3. **Feature Engineering:** Engineered `tenure_days` (active duration before cancellation or current date), binary `churn_flag`, composite `churn_risk` tiers (Low, Medium, High based on `churn_score`), and aggregated support escalations per customer[cite: 3].
+4. **Exploratory Data Analysis (EDA) & Visualizations:** Conducted multidimensional grouping, pivot tables, and correlation analyses backed by Matplotlib and Seaborn charts[cite: 3].
 
 ---
 
-## 5. Key Insights & Findings (With Numbers)
-* **Monthly Churn Time-Series Anomaly:** A significant spike in cancellations occurred in **September 2024**, doubling baseline monthly churn levels.
-* **Contract Type Disparity:** Monthly-contract churn sits at **55.6%** compared to just **8.3%** for annual contracts—representing a **6.7x risk multiplier**.
-* **Plan Tier Vulnerability:** Basic tier plans suffer a **60% churn rate**, contrasting sharply with Premium plans at **14%** (a **4.3x risk difference**).
-* **Support Intelligence:** A strong positive correlation (**0.77**) was uncovered between support escalations and customer churn.
-* **Revenue Impact:** Quantified **$73.94/month in MRR leakage** and **$2,047 in CLTV erosion** stemming directly from churned cohorts.
+## 5. Key Insights & Findings (Slide-by-Slide Breakdown)
 
----
+### **Slide 1: Industry Context & Core KPIs**
+* **Context:** OTT streaming markets face immense competition where customer acquisition greatly outweighs retention costs[cite: 3].
+* **Key Metric:** **28.6%** overall churn rate vs **71.4%** retention rate[cite: 3].
 
-## 6. Actionable Business Recommendations / Playbook
-* **Contract Migration Strategy:** Incentivize monthly subscribers to transition to annual contracts through targeted discounts and locked-in pricing to leverage the protective effect of long-term agreements.
-* **24-Hour Support SLA Enforcement:** Implement an automated trigger for customers classified as High or Medium risk who log support escalations, enforcing a strict 24-hour resolution window to mitigate the 0.77 escalation-to-churn correlation.
-* **Regional Audits:** Prioritize localized investigations into network quality and pricing perceptions in high-churn regions like **Karnataka** (100% cohort churn) and **Meghalaya** (66% cohort churn).
+### **Slide 2: End-to-End Analytics Roadmap**
+* Pipeline structured cleanly from **Data Ingestion** (`customer_churn`, `db_subscription`, `db_support` tables) to **Feature Engineering** (`tenure_days`, `churn_flag`, `churn_score`), **Exploratory Data Analysis**, and final **Insight Delivery**[cite: 3].
 
----
-
-## 7. How to Run the Code
-To reproduce the analysis locally:
-1. Clone the repository and ensure Python 3.x is installed with required dependencies (`pandas`, `numpy`, `matplotlib`, `seaborn`, `sqlite3`).
-2. Place `customer_churn_data_raw.xlsx` in your working directory.
-3. Run the setup script or Jupyter Notebook (`churn_analysis.ipynb`) to automatically build the SQLite database, execute cleaning routines, and generate visualizations.
+### **Slide 3: Monthly Churn Time-Series Trend**
+* **Code Implementation:**
+```python
+df_visual['cancellation_month'] = df_visual['cancellation_date'].dt.to_period('M')
+churn_trend = df_visual[df_visual['churn_flag'] == 1].groupby('cancellation_month').size()
+plt.figure(figsize=(8,3))
+plt.plot(churn_trend.index.astype(str), churn_trend.values, color='green', marker='o', linestyle='dashed', linewidth=2, markersize=12)
+plt.title('Monthly Churn Trend')
+plt.xlabel('Month')
+plt.ylabel('Churned Customers')
+plt.show()
