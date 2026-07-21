@@ -53,10 +53,5 @@ The analysis was synthesized into a strategic retention playbook:
 3. **Regional Audits**: Investigate localized service/pricing issues in high-churn geographic hotspots (e.g., Karnataka and Meghalaya).
 4. **Plan Upgrade Campaigns**: Target Basic-plan subscribers with personalized feature-upgrade offers to improve both retention and ARPU.
 
----
-## 🚀 How to Run the Project
-
-1. **Clone the repository**:
-   ```bash
-   git clone [https://github.com/your-username/your-repo-name.git](https://github.com/your-username/your-repo-name.git)
+b.com/your-username/your-repo-name.git](https://github.com/your-username/your-repo-name.git)
    cd your-repo-name
