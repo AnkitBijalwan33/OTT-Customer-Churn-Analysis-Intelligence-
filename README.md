@@ -5,7 +5,7 @@ Uncovering subscriber behavior, revenue risk, and retention strategies using Pyt
 ---
 
 ## 📌 Overview
-The OTT and subscription entertainment market faces intensifying competition, where customer acquisition costs significantly outpace retention expenses[cite: 2]. This project implements an end-to-end data analytics pipeline to analyze customer churn dynamics, identify high-risk subscriber segments, quantify revenue leakage, and formulate actionable retention strategies.
+The OTT and subscription entertainment market faces intensifying competition, where customer acquisition costs significantly outpace retention expenses. This project implements an end-to-end data analytics pipeline to analyze customer churn dynamics, identify high-risk subscriber segments, quantify revenue leakage, and formulate actionable retention strategies.
 
 ## 📊 Dataset & Architecture
 The project utilizes a relational database architecture consisting of three core tables:
