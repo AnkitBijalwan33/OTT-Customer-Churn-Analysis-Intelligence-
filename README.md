@@ -1,57 +1,57 @@
-# Churn Analysis and Customer Intelligence
+# Churn Analysis and Customer Intelligence: OTT Streaming Domain
 
-Uncovering subscriber behavior, revenue risk, and retention strategies using Python, SQLite, and data visualization.
-
----
-
-## 📌 Overview
-The OTT and subscription entertainment market faces intensifying competition, where customer acquisition costs significantly outpace retention expenses. This project implements an end-to-end data analytics pipeline to analyze customer churn dynamics, identify high-risk subscriber segments, quantify revenue leakage, and formulate actionable retention strategies.
-
-## 📊 Dataset & Architecture
-The project utilizes a relational database architecture consisting of three core tables:
-* **`db_customer`**: Customer demographic data (ID, name, country, state, gender, date of birth)].
-* **`db_subscription`**: Subscription lifecycle data (plan type, contract type, start/renewal/cancellation dates, monthly charges, CLTV, churn score).
-* **`db_support`**: Customer support metrics (complaint dates, escalation flags, CSAT scores).
-
-## 🛠️ Tools & Tech Stack
-* **Python**: `Pandas` and `NumPy` for data cleaning, wrangling, and feature engineering; `Matplotlib` and `Seaborn` for Exploratory Data Analysis (EDA).
-* **SQL / SQLite**: Multi-table relational queries, data ingestion, and database creation.
-* **Reporting & Presentation**: Professional presentation design built via **Gamma** to communicate business insights to stakeholders.
+> **Uncovering subscriber behavior, revenue risk, and retention strategies using Python & SQL.**
 
 ---
 
-## 🔍 Key Steps & Methodology
-
-1. **Data Ingestion & Database Setup**: Loaded raw Excel sheets into an SQLite database (`customer_churn.db`) and queried tables dynamically using Python.
-2. **Data Cleaning & Preprocessing**: 
-   * Standardized text columns and gender representations.
-   * Handled missing values by leveraging relational state-country mappings.
-   * Corrected data types for datetime fields (`dob`, `subscription_start_date`, `cancellation_date`).
-3. **Feature Engineering**: 
-   * Created a binary `churn_flag` based on cancellation records.
-   * Derived customer tenure (active days) and categorized `churn_risk` profiles (High, Medium, Low) using churn scores.
-4. **Exploratory Data Analysis (EDA)**: 
-   * Calculated core business KPIs (Overall Churn Rate, Retention Rate, ARPU, Revenue at Risk, and Escalation Rate).
-   * Ran correlation matrices to determine the impact of support escalations and contract types on customer churn.
+## 1. Project Title & Catchy Subtitle
+### **Churn Analysis & Customer Intelligence: Maximizing Subscriber Lifetime Value in the OTT Streaming Domain**
+In the hyper-competitive OTT streaming landscape (e.g., Netflix, Hotstar, Prime Video), subscriber acquisition costs **5x to 7x** more than retention[cite: 3]. This project builds an end-to-end data analytics pipeline to uncover hidden churn drivers, quantify financial leakage, and deliver an actionable retention playbook[cite: 3].
 
 ---
 
-## 📈 Dashboard & Key Insights
-
-* **Overall Churn Rate**: Detected an overall churn rate of **28.6%** against a retention rate of **71.4%**.
-* **Contract Disparity**: Monthly contracts exhibit a **55.6%** churn rate compared to just **8.3%** for annual plans (a **6.7x risk multiplier**), proving contract type is a primary controllable churn lever.
-* **Plan Vulnerability**: Basic-plan subscribers suffer a **60%** churn rate, making them **4.3x more likely** to cancel than premium tier users.
-* **Support Impact**: Unresolved support escalations show a strong positive correlation (**0.77**) with customer churn.
+## 2. Executive Summary / Business Challenge
+Subscriber churn directly threatens recurring revenue and long-term profitability[cite: 3]. This analysis evaluates multi-table subscriber databases to isolate behavioral and structural vulnerabilities[cite: 3]:
+* **Overall Churn Rate:** **28.6%**[cite: 3]
+* **Overall Retention Rate:** **71.4%**[cite: 3]
+* **Core Problem Statement:** High-frequency churn among specific plan tiers and contract types creates recurring MRR leakage and customer lifetime value (CLTV) erosion[cite: 3].
 
 ---
 
-## 💡 Results & Business Recommendations
+## 3. Tech Stack & Architecture
+The solution relies on an optimized, reproducible data stack[cite: 3]:
+* **Programming Languages:** Python 3 (Pandas, NumPy, Matplotlib, Seaborn)[cite: 3]
+* **Database Management:** SQLite3[cite: 3]
+* **Architecture:** Multi-table relational schema integration spanning customer demographics (`db_customer`), subscription details (`db_subscription`), and support ticket logs (`db_support`)[cite: 3].
 
-The analysis was synthesized into a strategic retention playbook:
-1. **Contract Migration**: Incentivize monthly-to-annual plan conversions through targeted discounts and locked pricing.
-2. **Support SLA Enforcement**: Trigger a strict 24-hour resolution SLA for high-risk customers with open support escalations.
-3. **Regional Audits**: Investigate localized service/pricing issues in high-churn geographic hotspots (e.g., Karnataka and Meghalaya).
-4. **Plan Upgrade Campaigns**: Target Basic-plan subscribers with personalized feature-upgrade offers to improve both retention and ARPU.
+---
 
-b.com/your-username/your-repo-name.git](https://github.com/your-username/your-repo-name.git)
-   cd your-repo-name
+## 4. End-to-End Analytical Workflow (The Roadmap)
+1. **Data Ingestion & SQL Database Connection:** Loaded raw Excel sheets into an SQLite database (`customer_churn.db`) and executed SQL queries via Pandas `read_sql`[cite: 3].
+2. **Data Cleaning & Standardization:** Handled missing values (mapping missing countries via state relationships), standardized string attributes (such as gender formatting), and converted date columns into structured datetime data types[cite: 3].
+3. **Feature Engineering:** Engineered `tenure_days` (active duration before cancellation or current date), binary `churn_flag`, composite `churn_risk` tiers (Low, Medium, High based on `churn_score`), and aggregated support escalations per customer[cite: 3].
+4. **Exploratory Data Analysis (EDA) & Visualizations:** Conducted multidimensional grouping, pivot tables, and correlation analyses backed by Matplotlib and Seaborn charts[cite: 3].
+
+---
+
+## 5. Key Insights & Findings (With Numbers)
+* **Monthly Churn Time-Series Anomaly:** A significant spike in cancellations occurred in **September 2024**, doubling baseline monthly churn levels[cite: 3].
+* **Contract Type Disparity:** Monthly-contract churn sits at **55.6%** compared to just **8.3%** for annual contracts—representing a **6.7x risk multiplier**[cite: 3].
+* **Plan Tier Vulnerability:** Basic tier plans suffer a **60% churn rate**, contrasting sharply with Premium plans at **14%** (a **4.3x risk difference**)[cite: 3].
+* **Support Intelligence:** A strong positive correlation (**0.77**) was uncovered between support escalations and customer churn[cite: 3].
+* **Revenue Impact:** Quantified **$73.94/month in MRR leakage** and **$2,047 in CLTV erosion** stemming directly from churned cohorts[cite: 3].
+
+---
+
+## 6. Actionable Business Recommendations / Playbook
+* **Contract Migration Strategy:** Incentivize monthly subscribers to transition to annual contracts through targeted discounts and locked-in pricing to leverage the protective effect of long-term agreements[cite: 3].
+* **24-Hour Support SLA Enforcement:** Implement an automated trigger for customers classified as High or Medium risk who log support escalations, enforcing a strict 24-hour resolution window to mitigate the 0.77 escalation-to-churn correlation[cite: 3].
+* **Regional Audits:** Prioritize localized investigations into network quality and pricing perceptions in high-churn regions like **Karnataka** (100% cohort churn) and **Meghalaya** (66% cohort churn)[cite: 3].
+
+---
+
+## 7. How to Run the Code
+To reproduce the analysis locally:
+1. Clone the repository and ensure Python 3.x is installed with required dependencies (`pandas`, `numpy`, `matplotlib`, `seaborn`, `sqlite3`).
+2. Place `customer_churn_data_raw.xlsx` in your working directory.
+3. Run the setup script or Jupyter Notebook (`churn_analysis.ipynb`) to automatically build the SQLite database, execute cleaning routines, and generate visualizations.
