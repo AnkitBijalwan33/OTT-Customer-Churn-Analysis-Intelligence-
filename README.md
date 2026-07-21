@@ -49,9 +49,14 @@ The project utilizes a relational database architecture consisting of three core
 
 The analysis was synthesized into a strategic retention playbook:
 1. **Contract Migration**: Incentivize monthly-to-annual plan conversions through targeted discounts and locked pricing.
-2. **Support SLA Enforcement**: Trigger a strict 24-hour resolution SLA for high-risk customers with open support escalations[cite: 3].
-3. **Regional Audits**: Investigate localized service/pricing issues in high-churn geographic hotspots (e.g., Karnataka and Meghalaya)[cite: 3].
-4. **Plan Upgrade Campaigns**: Target Basic-plan subscribers with personalized feature-upgrade offers to improve both retention and ARPU[cite: 3].
+2. **Support SLA Enforcement**: Trigger a strict 24-hour resolution SLA for high-risk customers with open support escalations.
+3. **Regional Audits**: Investigate localized service/pricing issues in high-churn geographic hotspots (e.g., Karnataka and Meghalaya).
+4. **Plan Upgrade Campaigns**: Target Basic-plan subscribers with personalized feature-upgrade offers to improve both retention and ARPU.
 
 ---
+## 🚀 How to Run the Project
 
+1. **Clone the repository**:
+   ```bash
+   git clone [https://github.com/your-username/your-repo-name.git](https://github.com/your-username/your-repo-name.git)
+   cd your-repo-name
